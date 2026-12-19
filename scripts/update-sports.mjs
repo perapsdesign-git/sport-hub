@@ -137,6 +137,23 @@ async function updateTennis() {
     }
   }
 
+  const tennisUrl = process.env.TENNIS_JSON_URL;
+  if (tennisUrl) {
+    try {
+      const remote = await fetchJson(tennisUrl);
+      writeJson('tennis.json', {
+        ...out,
+        ...remote,
+        ATP: { ...out.ATP, ...(remote?.ATP || {}) },
+        WTA: { ...out.WTA, ...(remote?.WTA || {}) },
+        updatedAt: new Date().toISOString()
+      });
+      return;
+    } catch (err) {
+      console.warn('Tennis feed warning:', err.message);
+    }
+  }
+
   writeJson('tennis.json', out);
 }
 
