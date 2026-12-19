@@ -1,0 +1,25 @@
+{
+  "updatedAt": "2026-12-19T00:00:00Z",
+  "source": "seed",
+  "days": [
+    {
+      "label": "Oggi",
+      "date": "In attesa",
+      "isToday": true,
+      "games": [
+        {
+          "comp": "seriea",
+          "compLabel": "Serie A",
+          "home": "Sincronizzazione in corso",
+          "away": "Verifica workflow",
+          "time": "--:--",
+          "played": false
+        }
+      ]
+    }
+  ],
+  "nazionale": {
+    "upcoming": [],
+    "recent": []
+  }
+}

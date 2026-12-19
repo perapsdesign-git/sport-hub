@@ -1041,6 +1041,64 @@
       `;
     }
 
+    let lastSyncLabel = 'Dati locali';
+
+    function saveCache(sport, payload) {
+      try {
+        localStorage.setItem('sport_hub_' + sport, JSON.stringify(payload));
+      } catch (_) {}
+    }
+
+    function loadCache(sport) {
+      try {
+        const raw = localStorage.getItem('sport_hub_' + sport);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function syncSportData() {
+      const endpoints = [
+        ['motogp', './data/motogp.json'],
+        ['basket', './data/basket.json'],
+        ['tennis', './data/tennis.json']
+      ];
+
+      let latestTs = '';
+      for (const [key, url] of endpoints) {
+        const cached = loadCache(key);
+        if (cached) {
+          DATA[key] = { ...DATA[key], ...cached };
+        }
+        try {
+          const res = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) continue;
+          const json = await res.json();
+          if (json && json.source !== 'seed') {
+            DATA[key] = { ...DATA[key], ...json };
+            saveCache(key, json);
+            if (json.updatedAt && json.updatedAt > latestTs) {
+              latestTs = json.updatedAt;
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (latestTs) {
+        const d = new Date(latestTs);
+        if (!Number.isNaN(d.getTime())) {
+          lastSyncLabel = 'Agg. ' + d.toLocaleString('it-IT', {
+            day: '2-digit',
+            month: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        }
+      }
+      render();
+    }
+
     function render() {
       const root = document.getElementById('app');
       if (state.sport === 'motogp') root.innerHTML = renderMotoGP();
@@ -1049,6 +1107,7 @@
     }
 
     render();
+    syncSportData();
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

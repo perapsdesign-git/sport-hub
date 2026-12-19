@@ -1,0 +1,16 @@
+{
+  "updatedAt": "2026-12-19T00:00:00Z",
+  "source": "seed",
+  "ATP": {
+    "upcoming": [],
+    "results": [],
+    "tournaments": [],
+    "rankings": []
+  },
+  "WTA": {
+    "upcoming": [],
+    "results": [],
+    "tournaments": [],
+    "rankings": []
+  }
+}

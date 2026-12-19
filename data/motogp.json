@@ -1,0 +1,55 @@
+{
+  "updatedAt": "2026-12-19T00:00:00Z",
+  "source": "seed",
+  "gpName": "Ultimo Gran Premio (in attesa di sincronizzazione)",
+  "sessions": {
+    "gara": {
+      "badge": "Gara",
+      "date": "Aggiornamento automatico attivo",
+      "results": [
+        {
+          "pos": 1,
+          "rider": "In attesa dati reali",
+          "team": "GitHub Action",
+          "gap": "--",
+          "pts": "--"
+        }
+      ]
+    },
+    "sprint": {
+      "badge": "Sprint",
+      "date": "Aggiornamento automatico attivo",
+      "results": [
+        {
+          "pos": 1,
+          "rider": "In attesa dati reali",
+          "team": "GitHub Action",
+          "gap": "--",
+          "pts": "--"
+        }
+      ]
+    },
+    "qualifica": {
+      "badge": "Qualifica Q2",
+      "date": "Aggiornamento automatico attivo",
+      "results": [
+        {
+          "pos": 1,
+          "rider": "In attesa dati reali",
+          "team": "GitHub Action",
+          "gap": "--",
+          "pts": "--"
+        }
+      ]
+    }
+  },
+  "standings": [
+    {
+      "pos": 1,
+      "rider": "In attesa dati reali",
+      "team": "GitHub Action",
+      "pts": 0,
+      "diff": "--"
+    }
+  ]
+}
