@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Sport Hub</title>
+
+  <!-- PWA & iOS Standalone Meta -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Sport Hub">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- Unico font e unico peso: Montserrat 500 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F6F6F6;
+      --ink: #000000;
+      --ink-mid: #525252;
+      --ink-soft: #8E8E8E;
+      --line: #EBEBEB;
+      --line-strong: #000000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 500 !important;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100%;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      max-width: 480px;
+      margin: 0 auto;
+      padding-top: calc(env(safe-area-inset-top, 0px) + 18px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      font-size: inherit;
+    }
+
+    /* Header principale */
+    .screen-header {
+      padding: 0 22px 16px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .screen-title {
+      font-size: 40px;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    /* Selettori primari a due voci (es. Ultimo Risultato | Classifica) */
+    .segmented {
+      display: flex;
+      margin: 18px 22px 0;
+      border-bottom: 1px solid var(--line);
+      gap: 24px;
+    }
+
+    .seg-btn {
+      padding: 0 0 11px;
+      font-size: 14px;
+      color: var(--ink-soft);
+      position: relative;
+      transition: color 0.15s ease;
+    }
+
+    .seg-btn.active {
+      color: var(--ink);
+    }
+
+    .seg-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--ink);
+    }
+
+    /* Switch compatto ATP / WTA in testata */
+    .circuit-switch {
+      display: inline-flex;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .circuit-btn {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      color: var(--ink-mid);
+    }
+
+    .circuit-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Pillole secondarie (filtri) */
+    .pills-bar {
+      display: flex;
+      gap: 8px;
+      padding: 16px 22px 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .pills-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      font-size: 12px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink-mid);
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .pill.active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Contenitore viste */
+    .content {
+      padding: 20px 22px 12px;
+    }
+
+    .section-block {
+      margin-bottom: 30px;
+    }
+
+    .section-heading {
+      font-size: 26px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+    }
+
+    .badge-outline {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--ink);
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .badge-muted {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--surface);
+      color: var(--ink-mid);
+      padding: 3px 7px;
+      border-radius: 4px;
+    }
+
+    /* Liste uniformi (MotoGP ordine d'arrivo e classifiche) */
+    .list-header {
+      display: grid;
+      padding: 0 0 8px;
+      border-bottom: 1px solid var(--ink);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .cols-motogp {
+      grid-template-columns: 32px 1fr auto;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .row-item {
+      display: grid;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pos-num {
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .primary-name {
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .secondary-meta {
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .right-metric {
+      font-size: 14px;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .right-sub {
+      font-size: 11px;
+      color: var(--ink-soft);
+      text-align: right;
+      margin-top: 2px;
+    }
+
+    /* Basket: Gruppi giorno e riquadro Oggi */
+    .day-group {
+      margin-bottom: 24px;
+    }
+
+    .day-group.is-today {
+      border: 1px solid var(--ink);
+      border-radius: 14px;
+      padding: 16px 16px 6px;
+      margin-left: -4px;
+      margin-right: -4px;
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .day-title {
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .day-date {
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .game-row {
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .day-group.is-today .game-row:first-of-type {
+      border-top: 1px solid var(--line);
+    }
+
+    .game-teams {
+      flex: 1;
+    }
+
+    .team-line {
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .team-line.loser {
+      color: var(--ink-soft);
+    }
+
+    .game-meta-top {
+      margin-bottom: 4px;
+    }
+
+    .game-score-box {
+      text-align: right;
+      min-width: 68px;
+    }
+
+    .score-line {
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .score-line.loser {
+      color: var(--ink-soft);
+    }
+
+    .time-chip {
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    /* Tennis: Match e Tornei */
+    .tennis-match {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tennis-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 11px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .tennis-players {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tennis-names {
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .tennis-sets {
+      font-size: 15px;
+      color: var(--ink);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .tournament-card {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .tourn-name {
+      font-size: 17px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .tourn-meta {
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    /* Bottom Navigation Bar fissa */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      z-index: 50;
+    }
+
+    .bottom-nav-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      height: 62px;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--ink-soft);
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      position: relative;
+    }
+
+    .nav-btn.active {
+      color: var(--ink);
+    }
+
+    .nav-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    .nav-btn.active .nav-dot {
+      background: var(--ink);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app"></div>
+
+  <nav class="bottom-nav" aria-label="Sport">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-sport="motogp" onclick="setSport('motogp')">
+        <span>MotoGP</span>
+        <span class="nav-dot"></span>
+      </button>
+      <button class="nav-btn" data-sport="basket" onclick="setSport('basket')">
+        <span>Basket</span>
+        <span class="nav-dot"></span>
+      </button>
+      <button class="nav-btn" data-sport="tennis" onclick="setSport('tennis')">
+        <span>Tennis</span>
+        <span class="nav-dot"></span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const state = {
+      sport: 'motogp',
+      motogpTab: 'risultato',      // 'risultato' | 'classifica'
+      motogpSession: 'gara',       // 'gara' | 'sprint' | 'qualifica'
+      basketTab: 'club',           // 'club' | 'nazionale'
+      basketComp: 'tutte',         // 'tutte' | 'seriea' | 'eurolega'
+      tennisCircuit: 'ATP',        // 'ATP' | 'WTA'
+      tennisTab: 'italiani',       // 'italiani' | 'tornei' | 'classifica'
+      tennisRankFilter: 'top10'    // 'top10' | 'italiani'
+    };
+
+    const DATA = {
+      motogp: {
+        gpName: 'GP d’Italia — Mugello',
+        sessions: {
+          gara: {
+            badge: 'Gara',
+            date: 'Domenica · 23 giri',
+            results: [
+              { pos: 1, rider: 'Francesco Bagnaia', team: 'Ducati Lenovo', gap: '40:51.385', pts: '+25' },
+              { pos: 2, rider: 'Marc Márquez', team: 'Ducati Lenovo', gap: '+0.412', pts: '+20' },
+              { pos: 3, rider: 'Jorge Martín', team: 'Aprilia Racing', gap: '+1.890', pts: '+16' },
+              { pos: 4, rider: 'Enea Bastianini', team: 'KTM Tech3', gap: '+3.104', pts: '+13' },
+              { pos: 5, rider: 'Pedro Acosta', team: 'Red Bull KTM', gap: '+4.550', pts: '+11' },
+              { pos: 6, rider: 'Marco Bezzecchi', team: 'Aprilia Racing', gap: '+6.018', pts: '+10' },
+              { pos: 7, rider: 'Fabio Di Giannantonio', team: 'VR46 Ducati', gap: '+7.422', pts: '+9' },
+              { pos: 8, rider: 'Álex Márquez', team: 'Gresini Ducati', gap: '+8.910', pts: '+8' },
+              { pos: 9, rider: 'Franco Morbidelli', team: 'VR46 Ducati', gap: '+10.205', pts: '+7' },
+              { pos: 10, rider: 'Fabio Quartararo', team: 'Monster Yamaha', gap: '+12.640', pts: '+6' },
+              { pos: 11, rider: 'Brad Binder', team: 'Red Bull KTM', gap: '+14.112', pts: '+5' },
+              { pos: 12, rider: 'Luca Marini', team: 'Honda HRC', gap: '+17.890', pts: '+4' },
+              { pos: 13, rider: 'Johann Zarco', team: 'LCR Honda', gap: '+19.304', pts: '+3' },
+              { pos: 14, rider: 'Maverick Viñales', team: 'KTM Tech3', gap: '+21.015', pts: '+2' },
+              { pos: 15, rider: 'Raúl Fernández', team: 'Trackhouse Aprilia', gap: '+23.480', pts: '+1' },
+              { pos: 16, rider: 'Jack Miller', team: 'Pramac Yamaha', gap: '+26.118', pts: '0' }
+            ]
+          },
+          sprint: {
+            badge: 'Sprint',
+            date: 'Sabato · 11 giri',
+            results: [
+              { pos: 1, rider: 'Marc Márquez', team: 'Ducati Lenovo', gap: '19:28.110', pts: '+12' },
+              { pos: 2, rider: 'Francesco Bagnaia', team: 'Ducati Lenovo', gap: '+0.285', pts: '+9' },
+              { pos: 3, rider: 'Pedro Acosta', team: 'Red Bull KTM', gap: '+1.410', pts: '+7' },
+              { pos: 4, rider: 'Jorge Martín', team: 'Aprilia Racing', gap: '+2.090', pts: '+6' },
+              { pos: 5, rider: 'Marco Bezzecchi', team: 'Aprilia Racing', gap: '+3.512', pts: '+5' },
+              { pos: 6, rider: 'Álex Márquez', team: 'Gresini Ducati', gap: '+4.220', pts: '+4' },
+              { pos: 7, rider: 'Fabio Di Giannantonio', team: 'VR46 Ducati', gap: '+5.180', pts: '+3' },
+              { pos: 8, rider: 'Enea Bastianini', team: 'KTM Tech3', gap: '+6.004', pts: '+2' },
+              { pos: 9, rider: 'Franco Morbidelli', team: 'VR46 Ducati', gap: '+6.890', pts: '+1' },
+              { pos: 10, rider: 'Fabio Quartararo', team: 'Monster Yamaha', gap: '+8.120', pts: '0' }
+            ]
+          },
+          qualifica: {
+            badge: 'Qualifica Q2',
+            date: 'Sabato · Griglia di partenza',
+            results: [
+              { pos: 1, rider: 'Francesco Bagnaia', team: 'Ducati Lenovo', gap: '1:44.504', pts: 'Pole' },
+              { pos: 2, rider: 'Marc Márquez', team: 'Ducati Lenovo', gap: '+0.068', pts: '1ª fila' },
+              { pos: 3, rider: 'Jorge Martín', team: 'Aprilia Racing', gap: '+0.145', pts: '1ª fila' },
+              { pos: 4, rider: 'Pedro Acosta', team: 'Red Bull KTM', gap: '+0.230', pts: '2ª fila' },
+              { pos: 5, rider: 'Marco Bezzecchi', team: 'Aprilia Racing', gap: '+0.312', pts: '2ª fila' },
+              { pos: 6, rider: 'Fabio Quartararo', team: 'Monster Yamaha', gap: '+0.398', pts: '2ª fila' },
+              { pos: 7, rider: 'Fabio Di Giannantonio', team: 'VR46 Ducati', gap: '+0.455', pts: '3ª fila' },
+              { pos: 8, rider: 'Álex Márquez', team: 'Gresini Ducati', gap: '+0.510', pts: '3ª fila' },
+              { pos: 9, rider: 'Enea Bastianini', team: 'KTM Tech3', gap: '+0.590', pts: '3ª fila' },
+              { pos: 10, rider: 'Franco Morbidelli', team: 'VR46 Ducati', gap: '+0.642', pts: '4ª fila' }
+            ]
+          }
+        },
+        standings: [
+          { pos: 1, rider: 'Francesco Bagnaia', team: 'Ducati Lenovo', pts: 186, diff: 'Leader' },
+          { pos: 2, rider: 'Marc Márquez', team: 'Ducati Lenovo', pts: 179, diff: '-7' },
+          { pos: 3, rider: 'Jorge Martín', team: 'Aprilia Racing', pts: 152, diff: '-34' },
+          { pos: 4, rider: 'Pedro Acosta', team: 'Red Bull KTM', pts: 128, diff: '-58' },
+          { pos: 5, rider: 'Enea Bastianini', team: 'KTM Tech3', pts: 114, diff: '-72' },
+          { pos: 6, rider: 'Marco Bezzecchi', team: 'Aprilia Racing', pts: 105, diff: '-81' },
+          { pos: 7, rider: 'Álex Márquez', team: 'Gresini Ducati', pts: 98, diff: '-88' },
+          { pos: 8, rider: 'Fabio Di Giannantonio', team: 'VR46 Ducati', pts: 92, diff: '-94' },
+          { pos: 9, rider: 'Franco Morbidelli', team: 'VR46 Ducati', pts: 81, diff: '-105' },
+          { pos: 10, rider: 'Fabio Quartararo', team: 'Monster Yamaha', pts: 69, diff: '-117' },
+          { pos: 11, rider: 'Brad Binder', team: 'Red Bull KTM', pts: 64, diff: '-122' },
+          { pos: 12, rider: 'Luca Marini', team: 'Honda HRC', pts: 38, diff: '-148' }
+        ]
+      },
+      basket: {
+        days: [
+          {
+            label: '5 giorni fa',
+            date: 'Dom',
+            isToday: false,
+            games: [
+              { comp: 'seriea', compLabel: 'Serie A', home: 'Olimpia Milano', away: 'Reyer Venezia', scoreH: 84, scoreA: 76, played: true },
+              { comp: 'seriea', compLabel: 'Serie A', home: 'Germani Brescia', away: 'Pall. Reggiana', scoreH: 91, scoreA: 86, played: true }
+            ]
+          },
+          {
+            label: '3 giorni fa',
+            date: 'Mar',
+            isToday: false,
+            games: [
+              { comp: 'eurolega', compLabel: 'Eurolega', home: 'Virtus Bologna', away: 'Real Madrid', scoreH: 79, scoreA: 82, played: true }
+            ]
+          },
+          {
+            label: 'Ieri',
+            date: 'Gio',
+            isToday: false,
+            games: [
+              { comp: 'eurolega', compLabel: 'Eurolega', home: 'Olimpia Milano', away: 'Panathinaikos', scoreH: 87, scoreA: 75, played: true }
+            ]
+          },
+          {
+            label: 'Oggi',
+            date: 'Ven',
+            isToday: true,
+            games: [
+              { comp: 'eurolega', compLabel: 'Eurolega', home: 'Olympiacos', away: 'Virtus Bologna', time: '20:15', played: false },
+              { comp: 'seriea', compLabel: 'Serie A', home: 'Aquila Trento', away: 'Derthona Tortona', time: '20:45', played: false }
+            ]
+          },
+          {
+            label: 'Domani',
+            date: 'Sab',
+            isToday: false,
+            games: [
+              { comp: 'seriea', compLabel: 'Serie A', home: 'Trapani Shark', away: 'Banco di Sardegna Sassari', time: '20:30', played: false }
+            ]
+          },
+          {
+            label: 'Tra 2 giorni',
+            date: 'Dom',
+            isToday: false,
+            games: [
+              { comp: 'seriea', compLabel: 'Serie A', home: 'Virtus Bologna', away: 'Germani Brescia', time: '18:15', played: false },
+              { comp: 'seriea', compLabel: 'Serie A', home: 'Pall. Trieste', away: 'Olimpia Milano', time: '20:00', played: false }
+            ]
+          },
+          {
+            label: 'Tra 5 giorni',
+            date: 'Mer',
+            isToday: false,
+            games: [
+              { comp: 'eurolega', compLabel: 'Eurolega', home: 'Olimpia Milano', away: 'FC Barcelona', time: '20:30', played: false }
+            ]
+          }
+        ],
+        nazionale: {
+          upcoming: [
+            { event: 'Qualificazioni Mondiali FIBA', date: 'Gio 2 Lug · 20:30', home: 'Italia', away: 'Lituania', venue: 'Milano' },
+            { event: 'Qualificazioni Mondiali FIBA', date: 'Dom 5 Lug · 18:00', home: 'Gran Bretagna', away: 'Italia', venue: 'Londra' }
+          ],
+          recent: [
+            { event: 'Qualificazioni FIBA', date: 'Mar', home: 'Italia', away: 'Islanda', scoreH: 89, scoreA: 74 },
+            { event: 'Qualificazioni FIBA', date: 'Feb', home: 'Ungheria', away: 'Italia', scoreH: 62, scoreA: 83 }
+          ]
+        }
+      },
+      tennis: {
+        ATP: {
+          upcoming: [
+            { tourn: 'ATP 1000 Roma · Quarti', time: 'Oggi · 15:00', player: 'Jannik Sinner', opponent: 'Casper Ruud' },
+            { tourn: 'ATP 1000 Roma · Quarti', time: 'Oggi · 20:30', player: 'Lorenzo Musetti', opponent: 'Alexander Zverev' },
+            { tourn: 'ATP 250 Ginevra · Q1', time: 'Domani · 11:00', player: 'Matteo Arnaldi', opponent: 'Botic van de Zandschulp' }
+          ],
+          results: [
+            { tourn: 'ATP 1000 Roma · Ottavi', players: 'J. Sinner b. F. Cerúndolo', sets: '6-3  6-4' },
+            { tourn: 'ATP 1000 Roma · Ottavi', players: 'L. Musetti b. D. Medvedev', sets: '7-5  6-4' },
+            { tourn: 'ATP 1000 Roma · R32', players: 'J. Draper b. F. Cobolli', sets: '6-4  3-6  6-3' },
+            { tourn: 'ATP 1000 Roma · R32', players: 'T. Paul b. M. Berrettini', sets: '7-6  6-2' }
+          ],
+          tournaments: [
+            { week: 'In corso', name: 'Internazionali BNL d’Italia', city: 'Roma', cat: 'ATP 1000', surface: 'Terra rossa' },
+            { week: 'Prossima settimana', name: 'Gonet Geneva Open', city: 'Ginevra', cat: 'ATP 250', surface: 'Terra rossa' },
+            { week: 'Prossima settimana', name: 'Hamburg Open', city: 'Amburgo', cat: 'ATP 500', surface: 'Terra rossa' },
+            { week: 'Tra 2 settimane', name: 'Roland Garros', city: 'Parigi', cat: 'Grande Slam', surface: 'Terra rossa' }
+          ],
+          rankings: [
+            { pos: 1, name: 'Jannik Sinner', country: 'ITA', pts: '9.730', ita: true },
+            { pos: 2, name: 'Carlos Alcaraz', country: 'ESP', pts: '8.450', ita: false },
+            { pos: 3, name: 'Alexander Zverev', country: 'GER', pts: '7.785', ita: false },
+            { pos: 4, name: 'Taylor Fritz', country: 'USA', pts: '5.120', ita: false },
+            { pos: 5, name: 'Jack Draper', country: 'GBR', pts: '4.790', ita: false },
+            { pos: 6, name: 'Novak Djokovic', country: 'SRB', pts: '4.510', ita: false },
+            { pos: 7, name: 'Casper Ruud', country: 'NOR', pts: '4.285', ita: false },
+            { pos: 8, name: 'Lorenzo Musetti', country: 'ITA', pts: '3.980', ita: true },
+            { pos: 9, name: 'Alex de Minaur', country: 'AUS', pts: '3.745', ita: false },
+            { pos: 10, name: 'Holger Rune', country: 'DEN', pts: '3.490', ita: false },
+            { pos: 26, name: 'Flavio Cobolli', country: 'ITA', pts: '1.820', ita: true },
+            { pos: 30, name: 'Matteo Berrettini', country: 'ITA', pts: '1.670', ita: true },
+            { pos: 37, name: 'Matteo Arnaldi', country: 'ITA', pts: '1.410', ita: true },
+            { pos: 44, name: 'Lorenzo Sonego', country: 'ITA', pts: '1.235', ita: true },
+            { pos: 51, name: 'Luciano Darderi', country: 'ITA', pts: '1.095', ita: true }
+          ]
+        },
+        WTA: {
+          upcoming: [
+            { tourn: 'WTA 1000 Roma · Semifinale', time: 'Oggi · 17:00', player: 'Jasmine Paolini', opponent: 'Coco Gauff' },
+            { tourn: 'WTA 250 Strasburgo · Q1', time: 'Domani · 12:30', player: 'Lucia Bronzetti', opponent: 'Clara Burel' }
+          ],
+          results: [
+            { tourn: 'WTA 1000 Roma · Quarti', players: 'J. Paolini b. D. Shnaider', sets: '6-7  6-4  6-2' },
+            { tourn: 'WTA 1000 Roma · R32', players: 'M. Andreeva b. E. Cocciaretto', sets: '6-2  6-4' },
+            { tourn: 'WTA 1000 Roma · R64', players: 'L. Bronzetti b. A. Sevastova', sets: '6-3  6-2' }
+          ],
+          tournaments: [
+            { week: 'In corso', name: 'Internazionali BNL d’Italia', city: 'Roma', cat: 'WTA 1000', surface: 'Terra rossa' },
+            { week: 'Prossima settimana', name: 'Internationaux de Strasbourg', city: 'Strasburgo', cat: 'WTA 500', surface: 'Terra rossa' },
+            { week: 'Prossima settimana', name: 'Grand Prix Lalla Meryem', city: 'Rabat', cat: 'WTA 250', surface: 'Terra rossa' },
+            { week: 'Tra 2 settimane', name: 'Roland Garros', city: 'Parigi', cat: 'Grande Slam', surface: 'Terra rossa' }
+          ],
+          rankings: [
+            { pos: 1, name: 'Aryna Sabalenka', country: 'BLR', pts: '10.540', ita: false },
+            { pos: 2, name: 'Coco Gauff', country: 'USA', pts: '7.620', ita: false },
+            { pos: 3, name: 'Iga Swiatek', country: 'POL', pts: '6.980', ita: false },
+            { pos: 4, name: 'Jasmine Paolini', country: 'ITA', pts: '5.410', ita: true },
+            { pos: 5, name: 'Jessica Pegula', country: 'USA', pts: '5.190', ita: false },
+            { pos: 6, name: 'Mirra Andreeva', country: 'RUS', pts: '4.860', ita: false },
+            { pos: 7, name: 'Madison Keys', country: 'USA', pts: '4.490', ita: false },
+            { pos: 8, name: 'Qinwen Zheng', country: 'CHN', pts: '4.210', ita: false },
+            { pos: 9, name: 'Emma Navarro', country: 'USA', pts: '3.760', ita: false },
+            { pos: 10, name: 'Paula Badosa', country: 'ESP', pts: '3.540', ita: false },
+            { pos: 56, name: 'Lucia Bronzetti', country: 'ITA', pts: '1.060', ita: true },
+            { pos: 64, name: 'Elisabetta Cocciaretto', country: 'ITA', pts: '955', ita: true },
+            { pos: 92, name: 'Sara Errani', country: 'ITA', pts: '760', ita: true }
+          ]
+        }
+      }
+    };
+
+    function setSport(sport) {
+      state.sport = sport;
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.sport === sport);
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      render();
+    }
+
+    function updateState(key, val) {
+      state[key] = val;
+      render();
+    }
+
+    function renderMotoGP() {
+      const m = DATA.motogp;
+      const sess = m.sessions[state.motogpSession];
+
+      let bodyHtml = '';
+      if (state.motogpTab === 'risultato') {
+        const rows = sess.results.map((r) => `
+          <div class="row-item cols-motogp">
+            <div class="pos-num">${r.pos}</div>
+            <div>
+              <div class="primary-name">${r.rider}</div>
+              <div class="secondary-meta">${r.team}</div>
+            </div>
+            <div>
+              <div class="right-metric">${r.gap}</div>
+              <div class="right-sub">${r.pts}</div>
+            </div>
+          </div>
+        `).join('');
+
+        bodyHtml = `
+          <div class="pills-bar">
+            <button class="pill ${state.motogpSession === 'gara' ? 'active' : ''}" onclick="updateState('motogpSession','gara')">Gara</button>
+            <button class="pill ${state.motogpSession === 'sprint' ? 'active' : ''}" onclick="updateState('motogpSession','sprint')">Sprint</button>
+            <button class="pill ${state.motogpSession === 'qualifica' ? 'active' : ''}" onclick="updateState('motogpSession','qualifica')">Qualifica</button>
+          </div>
+          <div class="content">
+            <div class="section-block">
+              <span class="badge-outline">${sess.badge}</span>
+              <h2 class="section-heading">${m.gpName}</h2>
+              <p class="section-sub">${sess.date}</p>
+              <div class="list-header cols-motogp">
+                <span>Pos</span>
+                <span>Pilota</span>
+                <span style="text-align:right">Tempo / Dist.</span>
+              </div>
+              ${rows}
+            </div>
+          </div>
+        `;
+      } else {
+        const rows = m.standings.map((r) => `
+          <div class="row-item cols-motogp">
+            <div class="pos-num">${r.pos}</div>
+            <div>
+              <div class="primary-name">${r.rider}</div>
+              <div class="secondary-meta">${r.team}</div>
+            </div>
+            <div>
+              <div class="right-metric">${r.pts} pt</div>
+              <div class="right-sub">${r.diff}</div>
+            </div>
+          </div>
+        `).join('');
+
+        bodyHtml = `
+          <div class="content">
+            <div class="section-block">
+              <h2 class="section-heading">Mondiale Piloti</h2>
+              <p class="section-sub">Classifica generale MotoGP</p>
+              <div class="list-header cols-motogp">
+                <span>Pos</span>
+                <span>Pilota</span>
+                <span style="text-align:right">Punti</span>
+              </div>
+              ${rows}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <header class="screen-header">
+          <div class="eyebrow">Campionato Mondiale</div>
+          <div class="header-top-row">
+            <h1 class="screen-title">MotoGP</h1>
+          </div>
+        </header>
+        <div class="segmented">
+          <button class="seg-btn ${state.motogpTab === 'risultato' ? 'active' : ''}" onclick="updateState('motogpTab','risultato')">Ultimo Risultato</button>
+          <button class="seg-btn ${state.motogpTab === 'classifica' ? 'active' : ''}" onclick="updateState('motogpTab','classifica')">Classifica</button>
+        </div>
+        ${bodyHtml}
+      `;
+    }
+
+    function renderBasket() {
+      const b = DATA.basket;
+      let bodyHtml = '';
+
+      if (state.basketTab === 'club') {
+        const dayBlocks = b.days.map((d) => {
+          const filtered = d.games.filter((g) => state.basketComp === 'tutte' || g.comp === state.basketComp);
+          if (!filtered.length) return '';
+
+          const gamesHtml = filtered.map((g) => {
+            const hLost = g.played && g.scoreH < g.scoreA;
+            const aLost = g.played && g.scoreA < g.scoreH;
+            return `
+              <div class="game-row">
+                <div class="game-teams">
+                  <div class="game-meta-top"><span class="badge-muted">${g.compLabel}</span></div>
+                  <div class="team-line ${hLost ? 'loser' : ''}">${g.home}</div>
+                  <div class="team-line ${aLost ? 'loser' : ''}">${g.away}</div>
+                </div>
+                <div class="game-score-box">
+                  ${g.played ? `
+                    <div style="height:18px"></div>
+                    <div class="score-line ${hLost ? 'loser' : ''}">${g.scoreH}</div>
+                    <div class="score-line ${aLost ? 'loser' : ''}">${g.scoreA}</div>
+                  ` : `
+                    <div class="time-chip">${g.time}</div>
+                  `}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="day-group ${d.isToday ? 'is-today' : ''}">
+              <div class="day-header">
+                <h2 class="day-title">${d.label}</h2>
+                <span class="day-date">${d.date}</span>
+              </div>
+              ${gamesHtml}
+            </div>
+          `;
+        }).join('');
+
+        bodyHtml = `
+          <div class="pills-bar">
+            <button class="pill ${state.basketComp === 'tutte' ? 'active' : ''}" onclick="updateState('basketComp','tutte')">Tutte</button>
+            <button class="pill ${state.basketComp === 'seriea' ? 'active' : ''}" onclick="updateState('basketComp','seriea')">Serie A</button>
+            <button class="pill ${state.basketComp === 'eurolega' ? 'active' : ''}" onclick="updateState('basketComp','eurolega')">Eurolega</button>
+          </div>
+          <div class="content">
+            ${dayBlocks}
+          </div>
+        `;
+      } else {
+        const upHtml = b.nazionale.upcoming.map((g) => `
+          <div class="game-row">
+            <div class="game-teams">
+              <div class="game-meta-top"><span class="badge-muted">${g.event}</span></div>
+              <div class="team-line">${g.home} — ${g.away}</div>
+              <div class="secondary-meta">${g.date} · ${g.venue}</div>
+            </div>
+          </div>
+        `).join('');
+
+        const recHtml = b.nazionale.recent.map((g) => `
+          <div class="game-row">
+            <div class="game-teams">
+              <div class="game-meta-top"><span class="badge-muted">${g.event} · ${g.date}</span></div>
+              <div class="team-line">${g.home}</div>
+              <div class="team-line">${g.away}</div>
+            </div>
+            <div class="game-score-box">
+              <div style="height:18px"></div>
+              <div class="score-line">${g.scoreH}</div>
+              <div class="score-line">${g.scoreA}</div>
+            </div>
+          </div>
+        `).join('');
+
+        bodyHtml = `
+          <div class="content">
+            <div class="section-block">
+              <h2 class="section-heading">Prossime partite</h2>
+              <p class="section-sub">Italbasket</p>
+              ${upHtml}
+            </div>
+            <div class="section-block">
+              <h2 class="section-heading">Ultimi risultati</h2>
+              <p class="section-sub">Finestre recenti</p>
+              ${recHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <header class="screen-header">
+          <div class="eyebrow">Serie A · Eurolega · Azzurri</div>
+          <div class="header-top-row">
+            <h1 class="screen-title">Basket</h1>
+          </div>
+        </header>
+        <div class="segmented">
+          <button class="seg-btn ${state.basketTab === 'club' ? 'active' : ''}" onclick="updateState('basketTab','club')">Club (-5 / +5 gg)</button>
+          <button class="seg-btn ${state.basketTab === 'nazionale' ? 'active' : ''}" onclick="updateState('basketTab','nazionale')">Nazionale</button>
+        </div>
+        ${bodyHtml}
+      `;
+    }
+
+    function renderTennis() {
+      const c = state.tennisCircuit;
+      const t = DATA.tennis[c];
+      const labelGen = c === 'ATP' ? 'Giocatori italiani' : 'Giocatrici italiane';
+      let bodyHtml = '';
+
+      if (state.tennisTab === 'italiani') {
+        const upHtml = t.upcoming.map((m) => `
+          <div class="tennis-match">
+            <div class="tennis-top">
+              <span>${m.tourn}</span>
+              <span>${m.time}</span>
+            </div>
+            <div class="tennis-players">
+              <div class="tennis-names">${m.player} vs ${m.opponent}</div>
+            </div>
+          </div>
+        `).join('');
+
+        const resHtml = t.results.map((m) => `
+          <div class="tennis-match">
+            <div class="tennis-top">
+              <span>${m.tourn}</span>
+              <span>Finale</span>
+            </div>
+            <div class="tennis-players">
+              <div class="tennis-names">${m.players}</div>
+              <div class="tennis-sets">${m.sets}</div>
+            </div>
+          </div>
+        `).join('');
+
+        bodyHtml = `
+          <div class="content">
+            <div class="section-block">
+              <h2 class="section-heading">Prossime partite</h2>
+              <p class="section-sub">${labelGen} in campo</p>
+              ${upHtml}
+            </div>
+            <div class="section-block">
+              <h2 class="section-heading">Ultimi risultati</h2>
+              <p class="section-sub">${labelGen}</p>
+              ${resHtml}
+            </div>
+          </div>
+        `;
+      } else if (state.tennisTab === 'tornei') {
+        const tHtml = t.tournaments.map((tr) => `
+          <div class="tournament-card">
+            <div>
+              <div class="secondary-meta" style="margin-bottom:4px">${tr.week} · ${tr.city}</div>
+              <div class="tourn-name">${tr.name}</div>
+              <div class="tourn-meta">${tr.surface}</div>
+            </div>
+            <span class="badge-outline">${tr.cat}</span>
+          </div>
+        `).join('');
+
+        bodyHtml = `
+          <div class="content">
+            <div class="section-block">
+              <h2 class="section-heading">Calendario ${c}</h2>
+              <p class="section-sub">Tornei nelle prossime due settimane</p>
+              ${tHtml}
+            </div>
+          </div>
+        `;
+      } else {
+        const list = state.tennisRankFilter === 'top10'
+          ? t.rankings.filter((r) => r.pos <= 10)
+          : t.rankings.filter((r) => r.ita);
+
+        const rHtml = list.map((r) => `
+          <div class="row-item cols-motogp">
+            <div class="pos-num">${r.pos}</div>
+            <div>
+              <div class="primary-name">${r.name}</div>
+              <div class="secondary-meta">${r.country}</div>
+            </div>
+            <div class="right-metric">${r.pts}</div>
+          </div>
+        `).join('');
+
+        bodyHtml = `
+          <div class="pills-bar">
+            <button class="pill ${state.tennisRankFilter === 'top10' ? 'active' : ''}" onclick="updateState('tennisRankFilter','top10')">Top 10</button>
+            <button class="pill ${state.tennisRankFilter === 'italiani' ? 'active' : ''}" onclick="updateState('tennisRankFilter','italiani')">Solo Italiani</button>
+          </div>
+          <div class="content">
+            <div class="section-block">
+              <h2 class="section-heading">Ranking ${c}</h2>
+              <p class="section-sub">${state.tennisRankFilter === 'top10' ? 'Primi 10 al mondo' : labelGen + ' in classifica'}</p>
+              <div class="list-header cols-motogp">
+                <span>Pos</span>
+                <span>Nome</span>
+                <span style="text-align:right">Punti</span>
+              </div>
+              ${rHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <header class="screen-header">
+          <div class="eyebrow">Circuito Mondiale</div>
+          <div class="header-top-row">
+            <h1 class="screen-title">Tennis</h1>
+            <div class="circuit-switch">
+              <button class="circuit-btn ${c === 'ATP' ? 'active' : ''}" onclick="updateState('tennisCircuit','ATP')">ATP</button>
+              <button class="circuit-btn ${c === 'WTA' ? 'active' : ''}" onclick="updateState('tennisCircuit','WTA')">WTA</button>
+            </div>
+          </div>
+        </header>
+        <div class="segmented">
+          <button class="seg-btn ${state.tennisTab === 'italiani' ? 'active' : ''}" onclick="updateState('tennisTab','italiani')">Italiani</button>
+          <button class="seg-btn ${state.tennisTab === 'tornei' ? 'active' : ''}" onclick="updateState('tennisTab','tornei')">Tornei</button>
+          <button class="seg-btn ${state.tennisTab === 'classifica' ? 'active' : ''}" onclick="updateState('tennisTab','classifica')">Classifica</button>
+        </div>
+        ${bodyHtml}
+      `;
+    }
+
+    function render() {
+      const root = document.getElementById('app');
+      if (state.sport === 'motogp') root.innerHTML = renderMotoGP();
+      else if (state.sport === 'basket') root.innerHTML = renderBasket();
+      else root.innerHTML = renderTennis();
+    }
+
+    render();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

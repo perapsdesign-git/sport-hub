@@ -1,0 +1,19 @@
+{
+  "name": "Sport Hub",
+  "short_name": "Sport Hub",
+  "description": "MotoGP, Basket e Tennis in un'unica app minimale.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
