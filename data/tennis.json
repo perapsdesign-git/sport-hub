@@ -1,16 +1,89 @@
 {
-  "updatedAt": "2026-12-19T00:00:00Z",
-  "source": "seed",
+  "updatedAt": "2026-12-19T00:44:20.736Z",
+  "source": "espn-public-scoreboard",
   "ATP": {
     "upcoming": [],
-    "results": [],
-    "tournaments": [],
+    "results": [
+      {
+        "tourn": "ATP Tour · Men's Singles",
+        "players": "Pierluigi Basile vs Moise Kouame",
+        "sets": "4-4-1-3-3"
+      },
+      {
+        "tourn": "ATP Tour · Men's Singles",
+        "players": "Darwin Blanch vs Federico Cina",
+        "sets": "2-4-4-4"
+      },
+      {
+        "tourn": "ATP Tour · Men's Singles",
+        "players": "Pierluigi Basile vs Rei Sakamoto",
+        "sets": "3-2-1"
+      },
+      {
+        "tourn": "ATP Tour · Men's Singles",
+        "players": "Joel Josef Schwaerzler vs Federico Cina",
+        "sets": "4-4-2-4"
+      },
+      {
+        "tourn": "ATP Tour · Men's Singles",
+        "players": "Pierluigi Basile vs Jan Kumstat",
+        "sets": "1-0-1"
+      },
+      {
+        "tourn": "ATP Tour · Men's Singles",
+        "players": "Federico Cina vs Martin Landaluce",
+        "sets": "3-0-3"
+      }
+    ],
+    "tournaments": [
+      {
+        "week": "Aggiornato",
+        "name": "ATP Tour",
+        "city": "Circuito",
+        "cat": "ATP",
+        "surface": "Vedi tabellone"
+      }
+    ],
     "rankings": []
   },
   "WTA": {
     "upcoming": [],
-    "results": [],
-    "tournaments": [],
+    "results": [
+      {
+        "tourn": "WTA Tour · Women's Singles",
+        "players": "Lucrezia Stefanini vs Jenny Lim",
+        "sets": "4-4"
+      },
+      {
+        "tourn": "WTA Tour · Women's Singles",
+        "players": "Aneta Laboutkova vs Lisa Pigato",
+        "sets": "6-3-4"
+      },
+      {
+        "tourn": "WTA Tour · Women's Singles",
+        "players": "Ekaterine Gorgodze vs Samira De Stefano",
+        "sets": "2-6-6"
+      },
+      {
+        "tourn": "WTA Tour · Women's Singles",
+        "players": "Liv Boulard vs Lisa Pigato",
+        "sets": "4-1"
+      },
+      {
+        "tourn": "WTA Tour · Women's Singles",
+        "players": "Greet Minnen vs Lisa Pigato",
+        "sets": "7-6"
+      }
+    ],
+    "tournaments": [
+      {
+        "week": "Aggiornato",
+        "name": "WTA Tour",
+        "city": "Circuito",
+        "cat": "WTA",
+        "surface": "Vedi tabellone"
+      }
+    ],
     "rankings": []
   }
 }
