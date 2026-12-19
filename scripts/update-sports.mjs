@@ -1,6 +1,9 @@
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const DATA_DIR = path.join(__dirname, '..', 'data');
 
 async function fetchJson(url) {
@@ -23,6 +26,7 @@ function readExisting(file, fallback) {
 }
 
 function writeJson(file, data) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(path.join(DATA_DIR, file), JSON.stringify(data, null, 2) + '\n', 'utf8');
 }
 
@@ -34,13 +38,15 @@ function parseTennisScoreboard(scoreboard, circuit) {
 
   for (const ev of events) {
     const leagueName = ev?.league?.name || `${circuit} Tour`;
-    const dateStr = ev?.date ? new Date(ev.date).toLocaleString('it-IT', {
-      timeZone: 'Europe/Rome',
-      day: '2-digit',
-      month: 'short',
-      hour: '2-digit',
-      minute: '2-digit'
-    }) : '';
+    const dateStr = ev?.date
+      ? new Date(ev.date).toLocaleString('it-IT', {
+          timeZone: 'Europe/Rome',
+          day: '2-digit',
+          month: 'short',
+          hour: '2-digit',
+          minute: '2-digit'
+        })
+      : '';
 
     if (leagueName && !tournamentsMap.has(leagueName)) {
       tournamentsMap.set(leagueName, {
@@ -71,10 +77,9 @@ function parseTennisScoreboard(scoreboard, circuit) {
         const labelTourn = [leagueName, round].filter(Boolean).join(' · ');
 
         if (statusState === 'post') {
-          const lines = competitors.map((comp) => {
-            const ls = Array.isArray(comp?.linescores) ? comp.linescores.map((x) => x.value).join('-') : '';
-            return ls;
-          }).filter(Boolean);
+          const lines = competitors
+            .map((comp) => (Array.isArray(comp?.linescores) ? comp.linescores.map((x) => x.value).join('-') : ''))
+            .filter(Boolean);
           results.push({
             tourn: labelTourn,
             players: `${p1} vs ${p2}`,
@@ -138,33 +143,27 @@ async function updateTennis() {
 async function main() {
   await updateTennis();
 
-  // Optional custom feeds via GitHub Actions Secrets / Variables (if configured later)
-  if (process.env.MOTOGP_JSON_URL) {
-    try {
-      const m = await fetchJson(process.env.MOTOGP_JSON_URL);
-      writeJson('motogp.json', { ...m, updatedAt: new Date().toISOString() });
-    } catch (err) {
-      console.warn('MotoGP feed warning:', err.message);
+  const now = new Date().toISOString();
+  for (const [file, envKey] of [
+    ['motogp.json', 'MOTOGP_JSON_URL'],
+    ['basket.json', 'BASKET_JSON_URL']
+  ]) {
+    const url = process.env[envKey];
+    if (url) {
+      try {
+        const d = await fetchJson(url);
+        writeJson(file, { ...d, updatedAt: now });
+        continue;
+      } catch (e) {
+        console.warn(`${file} warning:`, e.message);
+      }
     }
-  } else {
-    const prevM = readExisting('motogp.json', null);
-    if (prevM) writeJson('motogp.json', { ...prevM, updatedAt: new Date().toISOString() });
-  }
-
-  if (process.env.BASKET_JSON_URL) {
-    try {
-      const b = await fetchJson(process.env.BASKET_JSON_URL);
-      writeJson('basket.json', { ...b, updatedAt: new Date().toISOString() });
-    } catch (err) {
-      console.warn('Basket feed warning:', err.message);
-    }
-  } else {
-    const prevB = readExisting('basket.json', null);
-    if (prevB) writeJson('basket.json', { ...prevB, updatedAt: new Date().toISOString() });
+    const prev = readExisting(file, null);
+    if (prev) writeJson(file, { ...prev, updatedAt: now });
   }
 }
 
-main().catch((err) => {
-  console.error(err);
+main().catch((e) => {
+  console.error(e);
   process.exit(1);
 });
