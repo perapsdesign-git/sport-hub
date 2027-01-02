@@ -1,14 +1,8 @@
 {
-  "updatedAt": "2027-01-02T05:12:11.065Z",
+  "updatedAt": "2027-01-02T15:09:56.291Z",
   "source": "espn-public-scoreboard",
   "ATP": {
     "upcoming": [
-      {
-        "tourn": "ATP Tour · Women's Singles",
-        "time": "31 dic, 06:00",
-        "player": "Lucia Bronzetti",
-        "opponent": "Rebecca Sramkova"
-      },
       {
         "tourn": "ATP Tour · Women's Singles",
         "time": "31 dic, 06:00",
@@ -22,16 +16,22 @@
         "opponent": "Jasmine Paolini"
       },
       {
-        "tourn": "ATP Tour · Men's Singles",
+        "tourn": "ATP Tour · Women's Singles",
         "time": "31 dic, 06:00",
-        "player": "TBD",
-        "opponent": "Jacob Fearnley"
+        "player": "Lucia Bronzetti",
+        "opponent": "Yuliia Starodubtseva"
       },
       {
         "tourn": "ATP Tour · Men's Singles",
         "time": "31 dic, 06:00",
         "player": "Bu Yunchaokete",
         "opponent": "Stefano Travaglia"
+      },
+      {
+        "tourn": "ATP Tour · Men's Singles",
+        "time": "31 dic, 06:00",
+        "player": "Benjamin Bonzi",
+        "opponent": "Jacob Fearnley"
       },
       {
         "tourn": "ATP Tour · Men's Singles",
@@ -56,6 +56,24 @@
         "time": "01 gen, 06:00",
         "player": "Harriet Dart",
         "opponent": "TBD"
+      },
+      {
+        "tourn": "ATP Tour · Men's Singles",
+        "time": "02 gen, 06:00",
+        "player": "Francesco Passaro",
+        "opponent": "Kyrian Jacquet"
+      },
+      {
+        "tourn": "ATP Tour · Men's Singles",
+        "time": "02 gen, 06:00",
+        "player": "Lorenzo Sonego",
+        "opponent": "Rei Sakamoto"
+      },
+      {
+        "tourn": "ATP Tour · Men's Singles",
+        "time": "02 gen, 06:00",
+        "player": "Lorenzo Musetti",
+        "opponent": "Terence Atmane"
       }
     ],
     "results": [
@@ -68,6 +86,11 @@
         "tourn": "ATP Tour · Women's Singles",
         "players": "Lucia Bronzetti vs Tahlia Kokkinis",
         "sets": "6-6"
+      },
+      {
+        "tourn": "ATP Tour · Women's Singles",
+        "players": "Lucia Bronzetti vs Rebecca Sramkova",
+        "sets": "4-7-7"
       },
       {
         "tourn": "ATP Tour · Men's Singles",
@@ -101,12 +124,6 @@
       {
         "tourn": "WTA Tour · Women's Singles",
         "time": "31 dic, 06:00",
-        "player": "Lucia Bronzetti",
-        "opponent": "Rebecca Sramkova"
-      },
-      {
-        "tourn": "WTA Tour · Women's Singles",
-        "time": "31 dic, 06:00",
         "player": "Katie Boulter",
         "opponent": "Tatjana Maria"
       },
@@ -117,16 +134,22 @@
         "opponent": "Jasmine Paolini"
       },
       {
-        "tourn": "WTA Tour · Men's Singles",
+        "tourn": "WTA Tour · Women's Singles",
         "time": "31 dic, 06:00",
-        "player": "TBD",
-        "opponent": "Jacob Fearnley"
+        "player": "Lucia Bronzetti",
+        "opponent": "Yuliia Starodubtseva"
       },
       {
         "tourn": "WTA Tour · Men's Singles",
         "time": "31 dic, 06:00",
         "player": "Bu Yunchaokete",
         "opponent": "Stefano Travaglia"
+      },
+      {
+        "tourn": "WTA Tour · Men's Singles",
+        "time": "31 dic, 06:00",
+        "player": "Benjamin Bonzi",
+        "opponent": "Jacob Fearnley"
       },
       {
         "tourn": "WTA Tour · Men's Singles",
@@ -151,6 +174,24 @@
         "time": "01 gen, 06:00",
         "player": "Harriet Dart",
         "opponent": "TBD"
+      },
+      {
+        "tourn": "WTA Tour · Women's Singles",
+        "time": "02 gen, 06:00",
+        "player": "Kyoka Okamura",
+        "opponent": "Tyra Caterina Grant"
+      },
+      {
+        "tourn": "WTA Tour · Women's Singles",
+        "time": "02 gen, 06:00",
+        "player": "Elena Pridankina",
+        "opponent": "Heather Watson"
+      },
+      {
+        "tourn": "WTA Tour · Women's Singles",
+        "time": "02 gen, 06:00",
+        "player": "Polina Iatcenko",
+        "opponent": "Alicia Dudeney"
       }
     ],
     "results": [
@@ -163,6 +204,11 @@
         "tourn": "WTA Tour · Women's Singles",
         "players": "Lucia Bronzetti vs Tahlia Kokkinis",
         "sets": "6-6"
+      },
+      {
+        "tourn": "WTA Tour · Women's Singles",
+        "players": "Lucia Bronzetti vs Rebecca Sramkova",
+        "sets": "4-7-7"
       },
       {
         "tourn": "WTA Tour · Men's Singles",
